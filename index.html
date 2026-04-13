@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactieve Les: Proces-verbaal van Bevindingen</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f7f6;
+        }
+        header {
+            background-color: #003082;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .casus-box {
+            background-color: #fff;
+            border-left: 5px solid #ffcc00;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .instruction-box {
+            background-color: #e7f3ff;
+            border: 1px solid #b3d7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .team-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .team-workplace {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            resize: vertical;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #003082;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #001f54;
+        }
+        .reset-btn {
+            background-color: #d9534f;
+            margin-top: 10px;
+        }
+        .reset-btn:hover {
+            background-color: #c9302c;
+        }
+        .status-msg {
+            color: green;
+            font-weight: bold;
+            display: none;
+        }
+        h2 { color: #003082; }
+        .label-time { font-weight: bold; color: #d9534f; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Proces-verbaal Schrijven</h1>
+    <p>Focus: Reden van wetenschap & Signaalwoorden</p>
+</header>
+
+<section class="instruction-box">
+    <h3>Instructies voor de student:</h3>
+    <ul>
+        <li>Gebruik de <strong>ik-vorm</strong>.</li>
+        <li>Begin elke waarneming met de <strong>reden van wetenschap</strong> (bijv: "Ik zag dat...", "Ik hoorde dat...").</li>
+        <li>Plaats de <strong>bepaling van tijd</strong> ALTIJD vóór de reden van wetenschap.</li>
+        <li>Gebruik <strong>signaalwoorden</strong> (Vervolgens, Hierop, Daarna, Tegelijkertijd) om je verhaal vloeiend te maken.</li>
+        <li>Schrijf in de <strong>onvoltooid verleden tijd</strong>.</li>
+    </ul>
+</section>
+
+<section class="casus-box">
+    <h2>De Casus: Incident in Supermarkt 'De Versmarkt'</h2>
+    <p><em>Herschrijf de volgende feitelijke punten naar een professioneel proces-verbaal van bevindingen:</em></p>
+    <ul>
+        <li><span class="label-time">14:15 uur:</span> Ik loop surveillerend door gangpad 4.</li>
+        <li><span class="label-time">14:16 uur:</span> Een man met een rode pet pakt drie flessen dure whisky.</li>
+        <li><span class="label-time">14:17 uur:</span> De man kijkt zenuwachtig om zich heen naar andere klanten.</li>
+        <li><span class="label-time">14:17 uur:</span> De man stopt de flessen in een geprepareerde tas.</li>
+        <li><span class="label-time">14:18 uur:</span> Ik hoor glasgerinkel uit de tas komen terwijl hij wegloopt.</li>
+        <li><span class="label-time">14:20 uur:</span> De man loopt de kassa voorbij zonder te betalen.</li>
+    </ul>
+</section>
+
+<div class="team-container" id="teamButtons">
+    <div class="team-card"><h3>Leerteam 1</h3><button onclick="startTeam(1)">Start Oefening</button></div>
+    <div class="team-card"><h3>Leerteam 2</h3><button onclick="startTeam(2)">Start Oefening</button></div>
+    <div class="team-card"><h3>Leerteam 3</h3><button onclick="startTeam(3)">Start Oefening</button></div>
+    <div class="team-card"><h3>Leerteam 4</h3><button onclick="startTeam(4)">Start Oefening</button></div>
+    <div class="team-card"><h3>Leerteam 5</h3><button onclick="startTeam(5)">Start Oefening</button></div>
+</div>
+
+<div id="workplaces">
+    <script>
+        // Genereer de werkplekken dynamisch
+        for (let i = 1; i <= 5; i++) {
+            document.write(`
+                <div id="team-workplace-${i}" class="team-workplace">
+                    <h2>Werkplek Leerteam ${i}</h2>
+                    <p>Typ hier jullie proces-verbaal (Voorbeeld: "Om 14:15 uur zag ik dat ik...")</p>
+                    <textarea id="text-${i}" placeholder="Begin hier met schrijven..."></textarea>
+                    <br>
+                    <button onclick="saveWork(${i})">Opslaan</button>
+                    <button class="reset-btn" onclick="resetWork(${i})">Reset Team ${i}</button>
+                    <p id="msg-${i}" class="status-msg">Werk is lokaal opgeslagen!</p>
+                    <button onclick="backToMenu()" style="background:#666; margin-top:10px;">Terug naar menu</button>
+                </div>
+            `);
+        }
+    </script>
+</div>
+
+<script>
+    // Toon de juiste werkplek
+    function startTeam(teamNr) {
+        document.getElementById('teamButtons').style.display = 'none';
+        document.getElementById(`team-workplace-${teamNr}`).style.display = 'block';
+        
+        // Laad opgeslagen data als die er is
+        const savedData = localStorage.getItem(`team-${teamNr}-pv`);
+        if (savedData) {
+            document.getElementById(`text-${teamNr}`).value = savedData;
+        }
+    }
+
+    // Terug naar het overzicht
+    function backToMenu() {
+        const workplaces = document.querySelectorAll('.team-workplace');
+        workplaces.forEach(wp => wp.style.display = 'none');
+        document.getElementById('teamButtons').style.display = 'grid';
+    }
+
+    // Sla werk op in de browser (zodat het niet weg is bij een refresh)
+    function saveWork(teamNr) {
+        const content = document.getElementById(`text-${teamNr}`).value;
+        localStorage.setItem(`team-${teamNr}-pv`, content);
+        const msg = document.getElementById(`msg-${teamNr}`);
+        msg.style.display = 'block';
+        setTimeout(() => msg.style.display = 'none', 2000);
+    }
+
+    // Reset de specifieke oefening
+    function resetWork(teamNr) {
+        if (confirm(`Weet je zeker dat je het werk van Team ${teamNr} wilt verwijderen?`)) {
+            document.getElementById(`text-${teamNr}`).value = '';
+            localStorage.removeItem(`team-${teamNr}-pv`);
+        }
+    }
+</script>
+
+</body>
+</html>
